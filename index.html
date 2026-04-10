@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Joel Fernandez | Ingeniero de Software con IA</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #00d4ff;
+            --dark: #0f172a;
+            --light: #f8fafc;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background-color: var(--dark);
+            color: var(--light);
+            line-height: 1.6;
+        }
+        
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(0, 212, 255, 0.2);
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(135deg, #0f172a 0%, #1e2937 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://source.unsplash.com/random/1920x1080/?code') center/cover no-repeat;
+            opacity: 0.15;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            z-index: 2;
+        }
+        
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(90deg, #00d4ff, #a5b4fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .hero p {
+            font-size: 1.4rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 14px 32px;
+            background: var(--primary);
+            color: #0f172a;
+            font-weight: bold;
+            border-radius: 50px;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.4);
+        }
+        
+        section {
+            padding: 100px 5%;
+        }
+        
+        h2 {
+            font-size: 2.8rem;
+            margin-bottom: 3rem;
+            text-align: center;
+            position: relative;
+        }
+        
+        h2::after {
+            content: '';
+            width: 80px;
+            height: 4px;
+            background: var(--primary);
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .about {
+            background: #1e2937;
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+        }
+        
+        .skills {
+            background: var(--dark);
+        }
+        
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+        }
+        
+        .skill {
+            background: #1e2937;
+            padding: 12px 24px;
+            border-radius: 50px;
+            border: 1px solid var(--primary);
+            transition: all 0.3s;
+        }
+        
+        .skill:hover {
+            background: var(--primary);
+            color: #0f172a;
+            transform: scale(1.1);
+        }
+        
+        .project-card {
+            background: #1e2937;
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all 0.4s;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 40px rgba(0, 212, 255, 0.2);
+        }
+        
+        .project-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+        
+        .project-info {
+            padding: 1.5rem;
+        }
+        
+        .tech-stack {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+        }
+        
+        .tech {
+            font-size: 0.8rem;
+            background: rgba(0, 212, 255, 0.1);
+            color: var(--primary);
+            padding: 4px 12px;
+            border-radius: 20px;
+        }
+        
+        .experience {
+            background: #1e2937;
+        }
+        
+        .timeline {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50px;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: var(--primary);
+            opacity: 0.3;
+        }
+        
+        .timeline-item {
+            display: flex;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+        
+        .timeline-dot {
+            width: 20px;
+            height: 20px;
+            background: var(--primary);
+            border-radius: 50%;
+            position: absolute;
+            left: 42px;
+        }
+        
+        .timeline-content {
+            margin-left: 100px;
+        }
+        
+        footer {
+            background: #0a0f1c;
+            text-align: center;
+            padding: 3rem;
+        }
+        
+        .social-links {
+            margin: 2rem 0;
+        }
+        
+        .social-links a {
+            font-size: 1.8rem;
+            margin: 0 15px;
+            color: white;
+            transition: color 0.3s;
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.8rem; }
+            .nav-links { gap: 1rem; font-size: 0.9rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav>
+        <div class="logo">Joel Fernandez</div>
+        <ul class="nav-links">
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#sobre">Sobre mí</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#proyectos">Proyectos</a></li>
+            <li><a href="#experiencia">Experiencia</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero -->
+    <section id="inicio" class="hero">
+        <div class="hero-content">
+            <h1>Hola, soy Joel Fernandez</h1>
+            <p>Estudiante de Ingeniería de Software con IA • </p>
+            <a href="#proyectos" class="btn">Ver mis proyectos</a>
+        </div>
+    </section>
+
+    <!-- Sobre mí -->
+    <section id="sobre" class="about">
+        <h2>Sobre Mí</h2>
+        <div class="grid">
+            <div>
+                <p style="font-size: 1.2rem; margin-bottom: 1.5rem;">
+                    Soy estudiante de ingeniería de software cursando el 5to Semestre de la carrera en SENATI-❤️!
+                </p>
+                <p>
+                    Actualmente sigo cursandola carrera <strong>Ingeniería de software con IA y aspiro a tener mi propia empresa de Soporte de TI para </strong>
+                </p>
+            </div>
+            <div>
+                <h3 style="margin-bottom: 1rem; color: var(--primary);">Datos personales</h3>
+                <ul style="list-style: none; font-size: 1.1rem;">
+                    <li style="margin: 12px 0;"> Número de contacto: +51 921 727 037</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills" class="skills">
+        <h2>Técnicas</h2>
+        <div class="skill-tags">
+            <div class="skill">JavaScript Básico</div>
+            <div class="skill">Python Básico</div>
+            <div class="skill">PostgreSQL / MongoDB</div>
+            <div class="skill">AWS / Docker</div>
+            <div class="skill">Kubernetes</div>
+            <div class="skill">GraphQL</div>
+            <div class="skill">Tailwind / Shadcn</div>
+            <div class="skill">Git / GitHub</div>
+        </div>
+    </section>
+
+    <!-- Proyectos -->
+    <section id="proyectos">
+        <h2>Proyectos a largo plazo</h2>
+        <div class="grid">
+            <!-- Proyecto 1 -->
+            <div class="project-card">
+                <img src="https://www.dms.com.pe/wp-content/uploads/2017/03/maxresdefault-1.jpg" alt="Fintech App">
+                <div class="project-info">
+                    <h3>Plataforma de ingreso de empleados</h3>
+                    <p>Aplicativo móvil para el registro de empleados y su hora de ingreso/salida</p>
+                    <div class="tech-stack">
+                        <span class="tech">Next.js</span>
+                        <span class="tech">PostgreSQL</span>
+                    </div>
+                    <p style="margin-top: 1rem;">
+                        <a href="#" style="color: var(--primary);">Ver demo →</a>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Proyecto 2 -->
+            <div class="project-card">
+                <img src="https://picsum.photos/id/201/600/300" alt="SaaS Dashboard">
+                <div class="project-info">
+                    <h3>Dashboard para Gestión</h3>
+                    <p>Plataforma de gestión empresarial con reportes en tiempo real y automatizaciones.</p>
+                    <div class="tech-stack">
+                        <span class="tech">React</span>
+                        <span class="tech">NestJS</span>
+                        <span class="tech">Redis</span>
+                        <span class="tech">Docker</span>
+                    </div>
+                    <p style="margin-top: 1rem;">
+                        <a href="#" style="color: var(--primary);">Ver código →</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experiencia -->
+    <section id="experiencia" class="experience">
+        <h2>Experiencia Pre-Profesional</h2>
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h3>Practicante en I.E Dean Valdivia-Mollendo </h3>
+                    <p><strong>2024 - 2025</strong></p>
+                    <p>Practicante rec.</p>
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h3>Practicante en empresa PRAGMA</h3>
+                    <p><strong>2026 - actualemnte </strong></p>
+                    <p>Ayudante de jefe del áea de Soporte de TI</p>
+                </div>
+            </div>
+            
+        </div>
+    </section>
+
+    <!-- Contacto -->
+    <section id="contacto" style="background: #1e2937; text-align: center;">
+        <h2>¡Hablemos!</h2>
+        <p style="font-size: 1.3rem; max-width: 600px; margin: 0 auto 2rem;">
+            Siempre abierto a nuevas oportunidades, colaboraciones o simplemente charlar sobre tecnología.
+        </p>
+        <a href="mailto:alex.rivera@email.com" class="btn">Enviar mensaje</a>
+        
+        <div class="social-links">
+            <a href="#" target="_blank"><i class="fab fa-linkedin"></i></a>
+            <a href="#" target="_blank"><i class="fab fa-github"></i></a>
+            <a href="#" target="_blank"><i class="fab fa-twitter"></i></a>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Joel Fernandez Hecho con ❤️ y mucho código.</p>
+    </footer>
+
+    <script>
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                if (this.getAttribute('href') !== '#') {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth'
+                        });
+                    }
+                }
+            });
+        });
+        
+        // Navbar background on scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 100) {
+                nav.style.background = 'rgba(15, 23, 42, 0.98)';
+            }
+        });
+    </script>
+</body>
+</html>
